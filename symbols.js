@@ -264,7 +264,14 @@
    if(corpus.some(r=>r.folio===p.get('folio')))$('folio-filter').value=p.get('folio');
    doSearch();
  }
- document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{switchTab(b.dataset.tab);const url=new URL(location.href);b.dataset.tab==='glyphs'?url.searchParams.delete('view'):url.searchParams.set('view',b.dataset.tab);try{history.replaceState(null,'',url);}catch(_){}}));
+ const initialView=new URLSearchParams(location.search).get('view');
+ if(['glyphs','words','egypt','languages','studies'].includes(initialView))switchTab(initialView);
+ document.querySelectorAll('[data-study-term]').forEach(b=>b.addEventListener('click',()=>{
+   $('eva-query').value=b.dataset.studyTerm;$('match-mode').value=b.dataset.studyMatch||'exact';
+   $('locus-filter').value=b.dataset.studyType||'all';$('folio-filter').value=b.dataset.studyFolio||'all';
+   doSearch();$('study').scrollIntoView({behavior:'smooth',block:'start'});
+ }));
  $('glyph-group').addEventListener('change',renderGlyphs);$('word-filter').addEventListener('input',renderWords);$('egypt-filter').addEventListener('change',renderEgypt);$('language-filter').addEventListener('change',renderLanguages);
  $('corpus-search').addEventListener('submit',e=>{e.preventDefault();doSearch();});
  for(const id of ['match-mode','locus-filter','folio-filter'])$(id).addEventListener('change',doSearch);

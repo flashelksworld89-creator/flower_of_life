@@ -4,12 +4,15 @@ window.FlowerSymbols = (() => {
  for(const code of ['ch','sh','ckh','cth','cph','cfh']) glyphs.push({code,group:'connected',label:'Connected form',note:'Conventional EVA spelling of a connected or benched form. Components are shown separately below; inspect the manuscript for the actual joined form.'});
  for(const code of ['ee','ii','iin','aiin','ot','ok','dal','ar','kar','sar','tar','otol','otolor','dalkar']) glyphs.push({code,group:'sequence',label:'Sequence',note:'A recurring literal EVA sequence. The symbol grouping and its meaning are not established.'});
  const words = [
-  ['dal','Petal or division?','Sanskrit dala and Pāli dala denote parts or petals. The word occurs repeatedly in non-floral prose too; test whether any proposed meaning generalizes.','https://sanskrit.uohyd.ac.in/SKT/MW/115.html','Needs testing'],
+  ['dal','Petal or division?','Sanskrit dala and Pāli dala denote parts or petals. Exact dal occurs across sections, but its star label is disputed in ZL3b; a meaning such as part or division is a testable candidate. See Research studies.','https://sanskrit.uohyd.ac.in/SKT/MW/115.html','Needs testing'],
   ['ar','Spoke or radius?','Sanskrit ara can denote a wheel spoke or a division of cosmic time. Its wide occurrence in running text prevents a specific astronomical reading.','https://scl.samsaadhanii.in/SKT/MW/17.html','Needs testing'],
   ['kar','Ray, hand, or cold?','Previous Sanskrit and Hebrew comparisons offer different possible senses. Hebrew qar means cool; no sound mapping has been established.','https://www.blueletterbible.org/lexicon/h7119/lsb/wlc/0-1/','Weak candidate'],
   ['sar','Liquid or movement?','Sanskrit sara includes fluid and motion senses. Short spellings can match by chance.','https://www.sanskritdictionary.com/?iencoding=&lang=&q=sara','Weak candidate'],
   ['tar','Star?','Sanskrit tārā is a star; compare the occurrence of this EVA string in labels and ordinary prose before assigning a meaning.','https://kosha.sanskrit.today/word/en/star','Weak candidate'],
   ['dalkar','Compound test','Folio f75v includes dalkar and several dal-like strings in a labeled region. Check whether they are related components rather than independent signs.','https://voynichlab.com/en/folio/f75v.html','Unassigned'],
+  ['dalam','Sanskrit comparison?','Sanskrit neuter dalam is a possible spelling comparison. Five of six prose occurrences are line-final; compare general m endings before assuming inflection.','https://sanskrit.uohyd.ac.in/SKT/MW/115.html','Needs testing'],
+  ['dar','Final-shape control','318 exact tokens in IT2a. Compare to dal without assuming that d, a, r or l are sound values.','https://www.voynich.nu/transcr.html','Unassigned'],
+  ['dol','Middle-shape control','117 exact tokens in IT2a; compare to dal without assuming o or a represents a vowel.','https://www.voynich.nu/transcr.html','Unassigned'],
   ['daldy','Variant test','A label on f75v. Compare dal, daly, and daldy without assuming these endings are grammatical.','https://voynichlab.com/en/folio/f75v.html','Unassigned'],
   ['otol','Astronomical / plant link','Reported as a star label on f68r1 and a plant label on f102v2; an actual shared spelling, not a shared confirmed meaning.','https://www.ic.unicamp.br/~stolfi/EXPORT/projects/voynich/00-EXPORT/98-02-01-lotsa-labels/labels-a.html','Unassigned'],
   ['otolor','Diagram / tube link','Compare the reported astronomical label on f67r2 and the tubular illustration on f77v. Shared structure or vocabulary is a hypothesis.','https://www.ic.unicamp.br/~stolfi/EXPORT/projects/voynich/00-EXPORT/98-02-01-lotsa-labels/labels-a.html','Unassigned'],
@@ -64,6 +67,9 @@ window.FlowerSymbols = (() => {
  ['he-ham','Hebrew','חָם','ḥām','Warm, hot.','cham','https://www.tmin.org/pdfs/Hebrew-English_Pocket_Dictionary_Old_Testament.pdf#page=111'],
  ['he-hom','Hebrew','חֹם','ḥōm','Warmth or heat.','chom','https://www.tmin.org/pdfs/Hebrew-English_Pocket_Dictionary_Old_Testament.pdf#page=111'],
  ['he-qar','Hebrew','קַר','qar','Cool or cold.','kar','https://www.blueletterbible.org/lexicon/h7119/lsb/wlc/0-1/'],
+ ['sa-dalam','Sanskrit','दलम्','dalam','Neuter singular form of dala (part, fragment, leaf or petal); compare line-ending behavior.','dalam','https://sanskrit.uohyd.ac.in/SKT/MW/115.html'],
+ ['ar-dalil','Arabic','دَلِيل','dalīl','Guide, indicator, evidence or sign; from root d-l-l. Competing reference without an assigned EVA reading.','','https://www.laneslexicon.com/word/%D8%AF%D9%84%D9%8A%D9%84'],
+ ['he-dal','Hebrew','דַּל','dal','Poor, weak, low or thin; a Roman-letter look-alike, not a translation of EVA dal.','','https://lex.ibc.oarc.science/en/w/1800/'],
  ['ar-najm','Arabic','نَجْم','najm','Star; can denote the Pleiades. Lane also documents plant sprouts in the plural nujūm.','','https://www.laneslexicon.com/word/%D9%86%D8%AC%D9%85'],
  ['ar-qamar','Arabic','قَمَر','qamar','Moon, with more specific lunar-phase uses in classical lexicons.','','https://www.arabic-english-dictionary.com/content/21_q/176_qmr'],
  ['fa-gol','Persian','گل','gol','Flower or blossom (modern dictionary reference; historical usage still to be checked).','','https://persiandict.com/lexemeen/c554006e543a47b59738094a.html']
