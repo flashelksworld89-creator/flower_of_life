@@ -2,7 +2,7 @@
 
 An exploratory illustrated study of the Voynich Manuscript using botanical symbolism as an analogy for human anatomy.
 
-This first edition deliberately contains only two plates, in the sequence agreed upon for the project: folio 2v (Placenta and Developing Child) and folio 3r (Brain and Nervous System). It is a static, dependency-free website suitable for hosting on Vercel or GitHub Pages. No account, API key, or database is required.
+The botanical interpretation contains two plates, in the sequence agreed upon for the project: folio 2v (Placenta and Developing Child) and folio 3r (Brain and Nervous System). It is a static, dependency-free website suitable for hosting on Vercel or GitHub Pages. No account, API key, or database is required.
 
 ## Preview locally
 
@@ -13,3 +13,7 @@ Run `python3 -m http.server 8000` in the repository root, then open `http://loca
 Add a new article to `index.html` and a corresponding navigation link. Include the original folio, an interpretive illustration, the hypothesis, symbol correspondence and references. The reader supports direct links and enlarged images.
 
 The conceptual interpretations are not established decipherments or diagnostic medical material. Original manuscript images are credited to Beinecke MS 408, Yale University Library; interpretations are original generated concept art for this project. The design uses print styles to support eventual export to an illustrated book.
+
+## Manuscript word and phrase index
+
+Open `research.html` for the side-by-side facsimile and selected EVA transcription locations. The index is ordered by Internet Archive scan number, including the astronomical and pharmaceutical foldouts. The data are contained in `research.js`; each panel has its folio, position, and rows. The scans are loaded from the public Internet Archive facsimile, with local fallback copies for pages 5 and 6. Notes are stored per page in the reader's browser, not synchronized to GitHub. Selected EVA strings are research observations, not decipherments.

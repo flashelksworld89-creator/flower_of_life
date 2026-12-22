@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Study the original Voynich Manuscript scans alongside indexed words and phrases, with exact page and transcription locations.">
+<meta name="theme-color" content="#f4f1e8">
+<title>Manuscript &amp; phrases — The Flower of Life</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="research.css">
+<script src="research.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">✿</span><span>The Flower of Life</span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="index.html#plate-1">Plate I</a>
+    <a href="index.html#plate-2">Plate II</a>
+    <a href="research.html" aria-current="page">Manuscript &amp; phrases</a>
+  </nav>
+  <button id="print" class="quiet-button" type="button">Print page</button>
+</header>
+<main class="book research-book">
+  <div class="book-title"><p>Manuscript research · Word and phrase index</p></div>
+  <header class="research-header">
+    <h1>Manuscript &amp; phrases</h1>
+    <p>Read the original illustration alongside our selected Voynich words and phrases, in manuscript order.</p>
+    <p id="index-count" class="index-count"></p>
+  </header>
+  <section class="reader-tools" aria-label="Navigate the manuscript">
+    <div class="reader-control"><label for="page-select">Archive.org page</label><div class="page-control"><button id="prev-page" class="quiet-button" type="button" aria-label="Previous indexed page">←</button><select id="page-select"></select><button id="next-page" class="quiet-button" type="button" aria-label="Next indexed page">→</button></div></div>
+    <div class="reader-control search-control"><label for="phrase-search">Find a word or phrase across all pages</label><div class="page-control"><input id="phrase-search" type="search" placeholder="e.g. chol daiin" autocomplete="off" spellcheck="false"><button id="clear-search" class="quiet-button" type="button" hidden>Clear</button></div></div>
+    <div class="search-results" id="search-results" hidden aria-live="polite"></div>
+  </section>
+  <section class="reader" aria-labelledby="page-title">
+    <header class="reader-heading">
+      <div><p id="page-section" class="section-label"></p><h2 id="page-title"></h2><p id="page-folio" class="page-folio"></p></div>
+      <a id="archive-link" target="_blank" rel="noopener" class="quiet-button">Open in Archive.org ↗</a>
+    </header>
+    <div class="research-grid">
+      <figure class="scan-card">
+        <div class="figure-head"><span>Original manuscript scan</span><a id="hi-res" target="_blank" rel="noopener">Full resolution ↗</a></div>
+        <button id="scan-open" class="scan-open" type="button" aria-label="Enlarge manuscript image"><img id="scan" alt=""></button>
+        <div id="scan-status" class="scan-status" hidden>Unable to load the scan. <a id="scan-fallback" target="_blank" rel="noopener">Open the original page in Archive.org ↗</a></div>
+        <figcaption id="scan-caption"></figcaption>
+      </figure>
+      <div class="phrase-card">
+        <header><h3>Words &amp; phrases</h3><p>In transcription order · Click a phrase to find its other indexed occurrences.</p></header>
+        <div id="phrase-panels"></div>
+        <p class="transcription-note">EVA is a transcription of the manuscript's glyphs into Latin letters, not a translation. Capital letters such as S and T preserve the transcription's conventions. Meanings remain unconfirmed.</p>
+      </div>
+    </div>
+    <section class="page-notes" aria-labelledby="notes-title">
+      <h3 id="notes-title">My analysis notes</h3>
+      <p>Record possible meanings, visual comparisons, or Arabic and Persian word hypotheses for this page. Notes are saved in this browser only.</p>
+      <label class="sr-only" for="notes">Personal notes for this page</label>
+      <textarea id="notes" rows="5" placeholder="What do you notice in the illustration or text?"></textarea>
+      <p class="note-status" id="note-status" aria-live="polite"></p>
+    </section>
+    <footer class="pagination"><button class="quiet-button" id="bottom-prev" type="button">← Previous indexed page</button><span class="page-count" id="position"></span><button class="quiet-button" id="bottom-next" type="button">Next indexed page →</button></footer>
+  </section>
+  <section class="source-notes">
+    <h3>Sources &amp; research method</h3>
+    <p>The page numbers match the Archive.org scan counter (including covers and foldouts), rather than the handwritten manuscript folio numbers. Some mappings were reconstructed from the surviving folio sequence; use the linked scans and transcriptions to verify them. Foldout labels are transcription locations, not necessarily angular positions.</p>
+    <p>Original manuscript: Beinecke MS 408, Yale University Library, via <a href="https://archive.org/details/TheVoynichManuscript" target="_blank" rel="noopener">the public Internet Archive facsimile</a>. Selected EVA text follows the <a href="https://voynichlab.com/en/" target="_blank" rel="noopener">Voynich Lab</a> folio transcription display. This is a working research index, not a decipherment; it contains only the selections gathered so far, and not the complete text of each folio.</p>
+  </section>
+  <footer class="book-footer">The Flower of Life · A working exploratory study of the Voynich Manuscript</footer>
+</main>
+<dialog id="scan-dialog" aria-label="Enlarged manuscript scan">
+  <button class="close" type="button" aria-label="Close image">×</button>
+  <img id="enlarged-scan" alt="">
+  <p class="zoom-source"><a id="zoom-link" target="_blank" rel="noopener">Open higher-resolution scan in a separate tab ↗</a></p>
+</dialog>
+<noscript><p>This interactive research index requires JavaScript. <a href="https://archive.org/details/TheVoynichManuscript">View the original manuscript.</a></p></noscript>
+</body>
+</html>
