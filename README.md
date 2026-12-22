@@ -17,3 +17,7 @@ The conceptual interpretations are not established decipherments or diagnostic m
 ## Manuscript word and phrase index
 
 Open `research.html` for the side-by-side facsimile and selected EVA transcription locations. The index is ordered by Internet Archive scan number, including the astronomical and pharmaceutical foldouts. The data are contained in `research.js`; each panel has its folio, position, and rows. The scans are loaded from the public Internet Archive facsimile, with local fallback copies for pages 5 and 6. Notes are stored per page in the reader's browser, not synchronized to GitHub. Selected EVA strings are research observations, not decipherments.
+
+### Cross-page connections
+
+The reader automatically indexes exact EVA words and contiguous phrases from the selected records. Every occurrence shows links to other indexed pages with the same text; shared words and subphrases are expandable. The cross-page directory lists all terms shared across distinct archive pages. A `match` query parameter highlights exact word-sequence matches. Word boundaries and EVA case are preserved; no spelling variants or inferred translations are grouped.

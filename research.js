@@ -552,9 +552,121 @@
  const scanUrl = (n,scale) => 'https://ia800105.us.archive.org/BookReader/BookReaderImages.php?zip=/22/items/TheVoynichManuscript/Voynich_Manuscript_jp2.zip&file=Voynich_Manuscript_jp2/Voynich_Manuscript_'+String(n).padStart(4,'0')+'.jp2&id=TheVoynichManuscript&scale='+scale+'&rotate=0';
  const transcription = folio => 'https://voynichlab.com/en/folio/'+folio+'.html';
  const entries = p => p.panels.flatMap(panel => panel.rows.flatMap(row => row.slice(1)));
- const normalize = s => s.trim().replace(/\s+/g,' ').toLowerCase();
+ const normalize = s => s.trim().replace(/\s+/g,' ');
  const query = () => normalize($('phrase-search').value);
- const matching = (p,q) => entries(p).filter(s => normalize(s).includes(q));
+ // EVA capitalization and token boundaries are significant. A match must be
+ // a complete word or contiguous sequence in a single indexed occurrence.
+ const contains = (s,q) => Boolean(q) && (' '+normalize(s)+' ').includes(' '+normalize(q)+' ');
+ const matching = (p,q) => entries(p).filter(s => contains(s,q));
+ const occurrences = new Map();
+ for (const p of pages) {
+   for (const panel of p.panels) {
+     for (const [location,...phrases] of panel.rows) {
+       for (const phrase of phrases) {
+         const tokens = normalize(phrase).split(' ');
+         const sequences = new Set();
+         for (let i=0; i<tokens.length; i++) {
+           for (let j=i+1; j<=tokens.length; j++) sequences.add(tokens.slice(i,j).join(' '));
+         }
+         for (const sequence of sequences) {
+           if (!occurrences.has(sequence)) occurrences.set(sequence,new Map());
+           const byPage = occurrences.get(sequence);
+           if (!byPage.has(p.page)) byPage.set(p.page,new Set());
+           byPage.get(p.page).add((panel.position ? panel.position+' · ' : '')+location);
+         }
+       }
+     }
+   }
+ }
+ const shared = [...occurrences.entries()].filter(([,byPage])=>byPage.size>1)
+   .sort((a,b)=>b[1].size-a[1].size || a[0].localeCompare(b[0]));
+ function pageLink(n,term,locations) {
+   const a = el('a','connection-page','Page '+n);
+   const params = new URLSearchParams({page:String(n),match:term});
+   a.href = 'research.html?'+params.toString()+'#page-title';
+   a.title = term+' on Page '+n+': '+[...locations].join(', ');
+   a.setAttribute('aria-label','Page '+n+' — '+term+' ('+[...locations].join(', ')+')');
+   if (page && n === page.page) a.setAttribute('aria-current','page');
+   return a;
+ }
+ function linksFor(term,excludedPage) {
+   const list = el('div','connection-links');
+   const byPage = occurrences.get(term);
+   if (byPage) for (const [n,locs] of byPage) {
+     if (n !== excludedPage) list.append(pageLink(n,term,locs));
+   }
+   return list;
+ }
+ function related(p,phrase) {
+   const full = normalize(phrase);
+   const tokens = full.split(' ');
+   const root = el('div','phrase-connections');
+   const exact = occurrences.get(full);
+   const hasExact = exact && [...exact.keys()].some(n=>n!==p.page);
+   if (hasExact) {
+     const group = el('div','exact-connection');
+     group.append(el('span','connection-label',tokens.length===1?'Same word':'Same phrase'));
+     group.append(linksFor(full,p.page));
+     root.append(group);
+   }
+   const partials = [];
+   // Include repeating subphrases as well as whole words, without stemming.
+   for (let i=0; i<tokens.length; i++) for (let j=i+1; j<=tokens.length; j++) {
+     const term = tokens.slice(i,j).join(' ');
+     if (term===full || partials.includes(term)) continue;
+     const refs = occurrences.get(term);
+     if (refs && [...refs.keys()].some(n=>n!==p.page)) partials.push(term);
+   }
+   partials.sort((a,b)=>b.split(' ').length-a.split(' ').length || a.localeCompare(b));
+   if (partials.length) {
+     const details = el('details','partial-connections');
+     details.append(el('summary','','Shared '+(partials.length===1?'word / subphrase':'words / subphrases')+' ('+partials.length+')'));
+     for (const term of partials) {
+       const group = el('div','partial-connection');
+       group.append(el('span','connection-term',term));
+       group.append(linksFor(term,p.page));
+       details.append(group);
+     }
+     root.append(details);
+   }
+   if (!hasExact && !partials.length) root.append(el('span','no-connection','No other indexed page'));
+   return root;
+ }
+ function renderConnections() {
+   const container = $('connection-index');
+   container.replaceChildren();
+   $('connection-count').textContent = shared.length+' recurring words / phrases';
+   for (const [heading,isPhrase] of [['Shared phrases',true],['Shared words',false]]) {
+     const section = el('section','connection-group');
+     section.append(el('h3','',heading));
+     const grid = el('div','connection-index-list');
+     for (const [term,byPage] of shared) {
+       if (term.includes(' ')!==isPhrase) continue;
+       const item = el('div','connection-index-item');
+       const title = el('div','connection-index-title');
+       const name = el('button','connection-index-name',term);
+       name.type='button';
+       name.title='Find all indexed occurrences of '+term;
+       name.addEventListener('click',()=>{
+         $('phrase-search').value=term;
+         syncQuery();renderSearch();
+         $('phrase-search').focus({preventScroll:true});
+         $('search-results').scrollIntoView({block:'nearest'});
+       });
+       title.append(name,el('span','connection-count',byPage.size+' pages'));
+       item.append(title,linksFor(term,null));
+       grid.append(item);
+     }
+     section.append(grid);
+     container.append(section);
+   }
+ }
+ function syncQuery() {
+   const url = new URL(location.href);
+   const q = query();
+   if (q) url.searchParams.set('match',q); else url.searchParams.delete('match');
+   history.replaceState(null,'',url);
+ }
  const select = $('page-select');
  for (const p of pages) {
    const option = el('option', '', 'Page '+p.page+' · '+p.folio);
@@ -581,7 +693,7 @@
    $('clear-search').hidden = !q;
    results.hidden = !q;
    results.replaceChildren();
-   document.querySelectorAll('.phrase-term').forEach(b => b.classList.toggle('match',!!q && normalize(b.textContent).includes(q)));
+   document.querySelectorAll('.phrase-term').forEach(b => b.classList.toggle('match',!!q && contains(b.textContent,q)));
    if (!q) return;
    const found = pages.filter(p=>matching(p,q).length);
    const total = found.reduce((sum,p)=>sum+matching(p,q).length,0);
@@ -630,11 +742,12 @@
          btn.title = 'Find indexed occurrences of '+phrase;
          btn.addEventListener('click',()=>{
            $('phrase-search').value = phrase;
+           syncQuery();
            renderSearch();
            $('phrase-search').focus({preventScroll:true});
            $('search-results').scrollIntoView({block:'nearest',behavior:'smooth'});
          });
-         cell.append(btn);
+         cell.append(btn,related(p,phrase));
          row.append(cell);
          body.append(row);
        }
@@ -700,10 +813,13 @@
    if (updateHistory) {
      const url = new URL(location.href);
      url.searchParams.set('page',page.page);
+     if (query()) url.searchParams.set('match',query()); else url.searchParams.delete('match');
+     url.hash='';
      history.pushState(null,'',url);
    }
    showImage(page);
    renderPhrases(page);
+   renderConnections();
    renderSearch();
  }
  const step = delta => {
@@ -715,11 +831,15 @@
  $('next-page').addEventListener('click',()=>step(1));
  $('bottom-prev').addEventListener('click',()=>{$('reader-tools')?.scrollIntoView();step(-1);document.querySelector('.reader-heading').scrollIntoView({block:'start'});});
  $('bottom-next').addEventListener('click',()=>{step(1);document.querySelector('.reader-heading').scrollIntoView({block:'start'});});
- $('phrase-search').addEventListener('input',renderSearch);
- $('clear-search').addEventListener('click',()=>{$('phrase-search').value='';renderSearch();$('phrase-search').focus()});
+ $('phrase-search').addEventListener('input',()=>{syncQuery();renderSearch()});
+ $('clear-search').addEventListener('click',()=>{$('phrase-search').value='';syncQuery();renderSearch();$('phrase-search').focus()});
  $('notes').addEventListener('input',()=>{clearTimeout(noteTimer);$('note-status').textContent='Saving…';noteTimer=setTimeout(saveNotes,350)});
  window.addEventListener('pagehide',saveNotes);
- window.addEventListener('popstate',()=>showPage(new URLSearchParams(location.search).get('page'),false));
+ window.addEventListener('popstate',()=>{
+   const params = new URLSearchParams(location.search);
+   $('phrase-search').value = params.get('match') || '';
+   showPage(params.get('page'),false);
+ });
  $('print').addEventListener('click',()=>window.print());
  const dialog = $('scan-dialog');
  $('scan-open').addEventListener('click',()=>{
@@ -731,5 +851,7 @@
  dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
  dialog.addEventListener('close',()=>{$('enlarged-scan').removeAttribute('src')});
- showPage(new URLSearchParams(location.search).get('page'),false);
+ const initialParams = new URLSearchParams(location.search);
+ $('phrase-search').value = initialParams.get('match') || '';
+ showPage(initialParams.get('page'),false);
 })();

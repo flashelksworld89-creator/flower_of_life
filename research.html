@@ -29,8 +29,13 @@
   </header>
   <section class="reader-tools" aria-label="Navigate the manuscript">
     <div class="reader-control"><label for="page-select">Archive.org page</label><div class="page-control"><button id="prev-page" class="quiet-button" type="button" aria-label="Previous indexed page">←</button><select id="page-select"></select><button id="next-page" class="quiet-button" type="button" aria-label="Next indexed page">→</button></div></div>
-    <div class="reader-control search-control"><label for="phrase-search">Find a word or phrase across all pages</label><div class="page-control"><input id="phrase-search" type="search" placeholder="e.g. chol daiin" autocomplete="off" spellcheck="false"><button id="clear-search" class="quiet-button" type="button" hidden>Clear</button></div></div>
+    <div class="reader-control search-control"><label for="phrase-search">Find an exact word or phrase across all pages</label><div class="page-control"><input id="phrase-search" type="search" placeholder="e.g. chol daiin" autocomplete="off" spellcheck="false"><button id="clear-search" class="quiet-button" type="button" hidden>Clear</button></div></div>
     <div class="search-results" id="search-results" hidden aria-live="polite"></div>
+    <details class="connection-directory" id="connections">
+      <summary>Cross-page connections <span id="connection-count"></span></summary>
+      <p>Identical EVA words and contiguous phrases found on multiple indexed pages. Select a page to open its original scan and highlight the matching text. Matches respect whole words and exact spelling, including capitalization.</p>
+      <div id="connection-index"></div>
+    </details>
   </section>
   <section class="reader" aria-labelledby="page-title">
     <header class="reader-heading">
@@ -45,7 +50,7 @@
         <figcaption id="scan-caption"></figcaption>
       </figure>
       <div class="phrase-card">
-        <header><h3>Words &amp; phrases</h3><p>In transcription order · Click a phrase to find its other indexed occurrences.</p></header>
+        <header><h3>Words &amp; phrases</h3><p>Click a phrase to search, or select a linked page underneath it. Expand shared words to see matches within other phrases.</p></header>
         <div id="phrase-panels"></div>
         <p class="transcription-note">EVA is a transcription of the manuscript's glyphs into Latin letters, not a translation. Capital letters such as S and T preserve the transcription's conventions. Meanings remain unconfirmed.</p>
       </div>
