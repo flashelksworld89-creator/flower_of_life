@@ -2,100 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1e8">
-<meta name="description" content="Compare historical vocabulary and Voynich EVA sequences using three fixed numerical ciphers.">
-<title>Symbolic Language Atlas — The Flower of Life</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="atlas.css">
-<script src="atlas-data.js" defer></script><script src="atlas-core.js" defer></script><script src="atlas.js" defer></script>
+<meta name="description" content="Explore the Flower of Life vocabulary and Voynich manuscript by clickable number families in three ciphers.">
+<title>Number Library — The Flower of Life</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="number-library.css">
+<script src="atlas-data.js" defer></script><script src="atlas-core.js" defer></script><script src="readings-data.js" defer></script><script src="number-library.js" defer></script>
 </head>
 <body>
-<header class="masthead atlas-masthead">
+<header class="masthead number-masthead">
  <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">✿</span><span>The Flower of Life</span></a>
- <nav class="topnav" aria-label="Sections"><a href="index.html#plate-1">Plate I</a><a href="index.html#plate-2">Plate II</a><a href="research.html">Manuscript &amp; phrases</a><a href="symbols.html">Symbol library</a><a href="atlas.html" aria-current="page">Language atlas</a><a href="readings.html">Researcher readings</a></nav>
+ <nav class="topnav" aria-label="Sections"><a href="index.html#plate-1">Plate I</a><a href="index.html#plate-2">Plate II</a><a href="research.html">Manuscript &amp; phrases</a><a href="symbols.html">Symbol library</a><a href="atlas.html" aria-current="page">Number library</a><a href="readings.html">Researcher readings</a></nav>
 </header>
-<main class="atlas-main">
- <header class="atlas-head">
-  <div><h1>Symbolic Language Atlas</h1><p class="lede">Compare historical words and their meanings with Voynich symbols through three fixed numerical ciphers.</p></div>
-  <div class="corpus-status" id="corpus-status" role="status">Loading transcription…</div>
- </header>
- <div class="summary-strip" aria-label="Atlas coverage">
-  <div><strong id="concept-total">50</strong><span>Research concepts</span></div>
-  <div><strong>7</strong><span>Languages</span></div>
-  <div><strong id="entry-total">—</strong><span>Vocabulary entries</span></div>
-  <div><strong id="checked-total">—</strong><span>Word-specific sources</span></div>
-  <div><strong id="word-total">—</strong><span>Distinct EVA forms</span></div>
- </div>
- <p class="evidence-callout"><strong>Research, not decipherment.</strong> EVA letters represent written shapes rather than known sounds. Three matching totals identify a candidate for investigation, not a translated word. Draft historical vocabulary is kept separate from source-checked entries. <a href="readings.html">Compare published researcher readings.</a></p>
- <div class="workspace">
-  <section class="atlas-panel lexicon" aria-labelledby="lexicon-heading">
-   <header class="panel-head"><h2 id="lexicon-heading">Working dictionary</h2><button id="export-dictionary" class="quiet-button" type="button">Export CSV</button></header>
-   <div class="filter-grid">
-    <label class="field wide">Find a concept or word<input type="search" id="search" placeholder="embryo, garbha, Arabic, 22–21–33"></label>
-    <label class="field">Language<select id="language"><option value="all">All seven languages</option></select></label>
-    <label class="field">Category<select id="category"><option value="all">All categories</option></select></label>
-    <label class="field">Source status<select id="status"><option value="all">All entries</option><option value="checked">Source checked</option><option value="draft">Needs review</option><option value="baseline">English baseline</option><option value="personal">My entries</option></select></label>
-    <label class="field">Exact EVA matches<select id="has-match"><option value="all">All, including misses</option><option value="yes">Has exact match</option><option value="no">No exact match</option></select></label>
-   </div>
-   <div class="list-heading"><span id="dictionary-count" role="status"></span><button type="button" class="text-button" id="reset-filters">Reset filters</button></div>
-   <div id="dictionary" class="dictionary-list" aria-label="Vocabulary entries"></div>
-   <div class="pagination"><button type="button" id="dict-prev" class="quiet-button">Previous</button><span id="dict-page"></span><button type="button" id="dict-next" class="quiet-button">Next</button></div>
-  </section>
-  <section class="atlas-panel compare" aria-labelledby="compare-heading">
-   <header class="panel-head"><h2 id="compare-heading">Signature comparison</h2><button id="print" type="button" class="quiet-button">Print</button></header>
-   <form id="calc-form" class="calc-form">
-    <label class="field">Word or fixed romanization<input id="calculator" type="text" autocomplete="off" spellcheck="false" maxlength="120" value="embryo" required></label>
-    <button type="submit" class="primary-button">Calculate &amp; search</button>
-   </form>
-   <div id="calc-error" class="error" role="alert" hidden></div>
-   <div class="selected-term" id="selected-term"></div>
-   <div class="signature-cards" aria-label="Calculated signature"><div><span>Your 1–8</span><strong id="sig1">—</strong><span id="sig1-count" class="single-count"></span></div><div><span>Chaldean</span><strong id="sig2">—</strong><span id="sig2-count" class="single-count"></span></div><div><span>Pythagorean</span><strong id="sig3">—</strong><span id="sig3-count" class="single-count"></span></div></div>
-   <details class="detail-block"><summary>Letter-by-letter calculation</summary><div id="breakdown"></div></details>
-   <section class="family"><h3>Words with the same three-number signature</h3><div id="family" class="family-list"></div></section>
-   <details class="detail-block personal"><summary>Add this word to my vocabulary</summary>
-    <form id="add-word" class="filter-grid">
-     <label class="field wide">English meaning<input id="personal-concept" type="text" maxlength="80" required placeholder="e.g. embryo"></label>
-     <label class="field">Language<select id="personal-lang"></select></label>
-     <label class="field">Original spelling (optional)<input id="personal-original" type="text" maxlength="120"></label>
-     <label class="field">Category<select id="personal-cat"></select></label>
-     <button type="submit" class="quiet-button">Save in this browser</button>
-    </form><p id="personal-status" class="small" role="status"></p>
-   </details>
-   <section class="matches" aria-labelledby="match-title">
-    <div class="panel-head"><h3 id="match-title">Matching Voynich words</h3><button type="button" id="export-matches" class="quiet-button">Export matches</button></div>
-    <div class="tier-switch" role="group" aria-label="Match tier"><button type="button" data-level="3" aria-pressed="true">3 of 3 · primary</button><button type="button" data-level="2" aria-pressed="false">2 of 3 · secondary</button><button type="button" data-level="1" aria-pressed="false">1 of 3 · broad</button></div>
-    <p id="match-summary" class="small" role="status">Waiting for transcription…</p>
-    <div class="table-wrap"><table class="matches-table"><thead><tr><th scope="col">EVA</th><th scope="col">Signature</th><th scope="col">Occurrences</th><th scope="col">Folios</th></tr></thead><tbody id="matches"></tbody></table></div>
-    <div class="pagination"><button type="button" class="quiet-button" id="match-prev">Previous</button><span id="match-page"></span><button type="button" class="quiet-button" id="match-next">Next</button></div>
-    <details class="detail-block" open><summary>Where this signature appears</summary><p class="small">Frequency per 1,000 valid tokens in each illustration class. Text style, token length and repeated words can affect these rates.</p><div id="distribution"></div></details>
-   </section>
-  </section>
- </div>
- <section class="atlas-panel evidence" aria-labelledby="evidence-title">
-  <header class="panel-head"><div><h2 id="evidence-title">Manuscript evidence</h2><p id="evidence-subtitle" class="small">Select a matching EVA word above to examine its locations.</p></div><a id="symbol-link" class="quiet-button" href="symbols.html">Open symbol library</a></header>
-  <div class="evidence-layout">
+<main class="number-main">
+ <header class="number-heading"><div><h1>Number Library</h1><p>Choose a cipher and a number. Follow the shared words, other cipher values and manuscript illustrations.</p></div><button id="add-toggle" class="primary" type="button" aria-controls="add-panel" aria-expanded="false">+ Add a word</button></header>
+ <div class="coverage"><span><strong id="vocab-total">356</strong> vocabulary entries</span><span><strong>7</strong> languages</span><span id="corpus-status" role="status">Loading manuscript…</span></div>
+ <section class="number-panel add-panel" id="add-panel" hidden aria-labelledby="add-title">
+  <div class="section-head"><h2 id="add-title">Add to the number library</h2><button id="close-add" class="quiet" type="button">Close</button></div>
+  <form id="add-form" class="add-grid">
+   <label>Word or fixed Latin-letter spelling<input id="add-word" placeholder="e.g. heartbeat" maxlength="120" required></label>
+   <label>English meaning (optional)<input id="add-meaning" maxlength="100" placeholder="e.g. heartbeat"></label>
+   <label>Language<select id="add-language"></select></label>
+   <label>Original script (optional)<input id="add-original" maxlength="120" placeholder="e.g. संस्कृत"></label>
+   <label>Category<select id="add-category"></select></label>
+   <div class="add-preview"><span>Three number values</span><strong id="add-preview">—</strong></div>
+   <button class="primary" type="submit">Save word</button>
+  </form>
+  <p class="subtle" id="add-status" role="status">Words you add are saved in this browser and appear in all three ciphers.</p>
+ </section>
+ <section class="number-panel number-picker" aria-labelledby="choose-title">
+  <div class="section-head"><h2 id="choose-title">Choose a cipher</h2><button id="back" type="button" class="quiet" disabled>← Previous family</button></div>
+  <div class="cipher-tabs" role="group" aria-label="Cipher">
+   <button type="button" class="cipher-tab" data-cipher="0" aria-pressed="true"><span>Your cipher</span><strong>1–8</strong></button>
+   <button type="button" class="cipher-tab" data-cipher="1" aria-pressed="false"><span>Traditional</span><strong>Chaldean</strong></button>
+   <button type="button" class="cipher-tab" data-cipher="2" aria-pressed="false"><span>Traditional</span><strong>Pythagorean</strong></button>
+  </div>
+  <div class="picker-controls">
+   <div id="ranges" class="ranges" role="group" aria-label="Number range"></div>
+   <form id="jump-form" class="jump-form"><label class="sr-only" for="jump">Go to number</label><input type="number" id="jump" min="1" max="100000" placeholder="Find number" required><button class="quiet" type="submit">Go</button></form>
+  </div>
+  <div id="number-grid" class="number-grid" aria-label="Numbers"></div>
+  <p class="subtle number-key">Select any number to browse its family. Bold counts below the numbers are vocabulary entries; numbers without words may still contain Voynich text.</p>
+ </section>
+ <section class="number-panel family-panel" aria-labelledby="family-title">
+  <div class="family-header"><div class="family-number" id="family-number">22</div><div class="family-title-wrap"><h2 id="family-title">Your 1–8 · 22</h2><p id="family-summary" role="status">Loading number family…</p></div><button class="quiet" id="export-family" type="button">Export family</button></div>
+  <div id="cross-links" class="cross-links" aria-label="Cross-cipher number connections"></div>
+  <div class="family-controls">
+   <div class="list-tabs" role="group" aria-label="Word collection"><button data-list="vocab" aria-pressed="true">Vocabulary</button><button data-list="research" aria-pressed="false">Researcher readings</button><button data-list="eva" aria-pressed="false">Voynich forms</button></div>
+   <div class="family-filter"><label class="sr-only" for="language">Filter language</label><select id="language"><option value="all">All languages</option></select><label class="sr-only" for="word-search">Search this family</label><input id="word-search" type="search" placeholder="Find a word…" autocomplete="off"></div>
+  </div>
+  <p class="subtle" id="family-instruction" role="status">Select a word to see its manuscript matches. Select a number in its row to open the related family.</p>
+  <div class="word-table-wrap"><table class="word-table"><thead><tr><th id="term-column" scope="col">Word / meaning</th><th scope="col">1–8</th><th scope="col">Chaldean</th><th scope="col">Pythagorean</th><th scope="col" id="match-column">Manuscript</th></tr></thead><tbody id="word-rows"></tbody></table></div>
+  <div class="pager"><button id="prev-words" type="button" class="quiet">← Previous</button><span id="word-page"></span><button id="next-words" type="button" class="quiet">Next →</button></div>
+  <div id="word-detail" class="word-detail" hidden></div>
+ </section>
+ <section class="number-panel manuscript-panel" aria-labelledby="manuscript-title" id="manuscript">
+  <div class="section-head manuscript-header"><div><h2 id="manuscript-title">Manuscript connections</h2><p id="manuscript-subtitle" role="status" class="subtle">Choose a word to see locations in the manuscript.</p></div><button id="show-number-eva" class="quiet" type="button">Show all forms for this number</button></div>
+  <p class="note" id="connection-notice">These are numerical matches to written shapes in the EVA transcription, not confirmed translations.</p>
+  <div class="match-layout">
+   <div class="candidate-panel"><div class="candidate-heading">Matching forms <span id="candidate-total"></span></div><div id="candidates" class="candidate-list"></div><div class="pager compact"><button id="prev-candidates" class="quiet">←</button><span id="candidate-page"></span><button id="next-candidates" class="quiet">→</button></div></div>
    <div class="folio-panel">
-    <h3 id="folio-name">Original folio</h3>
-    <div id="folio-placeholder" class="empty">Select an occurrence to view the original folio.</div>
-    <a id="folio-image-link" target="_blank" rel="noopener" hidden><img id="folio-image" alt="" loading="lazy"></a>
-    <div class="folio-links"><a id="folio-source" target="_blank" rel="noopener" hidden>Open original folio</a><a id="archive-link" target="_blank" rel="noopener" hidden>Open Archive scan</a></div>
-    <p class="small" id="image-status"></p>
-   </div>
-   <div>
-    <div class="occ-controls"><label class="field">Illustration class<select id="occ-section"><option value="all">All classes</option></select></label><label class="field">Folio<input id="occ-folio" type="search" placeholder="e.g. f3r"></label></div>
-    <div id="occurrences" class="occ-list"></div>
-    <div class="pagination"><button type="button" id="occ-prev" class="quiet-button">Previous</button><span id="occ-page"></span><button type="button" id="occ-next" class="quiet-button">Next</button></div>
+    <div class="section-head"><div><h3 id="folio-heading">Original manuscript folios</h3><p id="folio-summary" class="subtle"></p></div><div class="folio-filter"><label class="sr-only" for="illustration">Illustration type</label><select id="illustration"><option value="all">All illustrations</option></select></div></div>
+    <div id="folio-grid" class="folio-grid"></div>
+    <div class="pager"><button id="prev-folios" class="quiet">← Previous</button><span id="folio-page"></span><button id="next-folios" class="quiet">Next →</button></div>
+    <div id="folio-context" class="folio-context"></div>
    </div>
   </div>
-  <div class="notebook"><label class="field">Your notes for this comparison<textarea id="notes" rows="3" placeholder="Record what the image, surrounding text, or source supports or contradicts."></textarea></label><p id="notes-status" class="small" role="status">Notes are saved in this browser only.</p></div>
  </section>
- <section class="atlas-panel language-stats" aria-labelledby="stats-title"><header class="panel-head"><div><h2 id="stats-title">Language comparison</h2><p class="small">Descriptive match rates, not probabilities of decipherment. Vocabulary size, spelling, length and related words affect these counts.</p></div><label class="field">Vocabulary scope<select id="stats-scope"><option value="all">All seeded entries</option><option value="checked">Checked + English baseline</option></select></label></header><div id="language-stats"></div></section>
- <section class="atlas-panel protocol" aria-labelledby="protocol-title">
-  <h2 id="protocol-title">Research protocol &amp; sources</h2>
-  <details class="detail-block" open><summary>Fixed scoring rules</summary><p>Version 1.0: your cipher cycles A–H = 1–8 and repeats through Z. Chaldean uses the eight conventional groups below; Pythagorean repeats 1–9 from A. Scores are raw sums, not reduced digits. The original script is retained; the explicitly listed Latin romanization is scored after removing accent marks, spaces, hyphens, and the markers for aleph/ayn. No search-driven spelling changes. Greek, Sanskrit, Arabic, Persian and Hebrew all use this experimental Latin-letter scoring; this is not a claim about their native number systems.</p><div id="cipher-table" class="table-wrap"></div></details>
-  <details class="detail-block"><summary>How a candidate becomes stronger evidence</summary><ol><li>Verify the historical form and meaning in a cited text, including its date and sense.</li><li>Use a fixed signature; retain all exact matches and misses, and distinguish 2-of-3 and 1-of-3 results.</li><li>Check the full folio, illustrations, adjacent text, and repeated contexts. Test a prediction on unseen pages.</li><li>Compare against length- and frequency-matched controls, shuffled cipher assignments, and known Currier A/B text differences. Similarity alone cannot establish a translation.</li></ol></details>
-  <details class="detail-block"><summary>Historical dictionaries and source editions</summary><ul id="source-list"></ul><p>“Source checked” means an individual reference was reviewed for its gloss, not that it was used in the manuscript's historical period. “Needs review” means a seed candidate with a dictionary search reference, not a verified citation. Deliberate vocabulary gaps remain where a historical equivalent was not selected. Comparative vocabularies are supplied for research only.</p></details>
- </section>
- <footer>Based on IT2a EVA, version 2a modified 25 June 2025 · Original manuscript: Beinecke MS 408 · All interpretations remain hypotheses.</footer>
+ <footer class="number-footer"><p>Vocabulary is retained from the original Symbolic Language Atlas. Historical spellings and researchers' interpretations remain distinct; numeric matches are exploratory, not a decipherment. <a href="readings.html">Published readings and sources</a>.</p><details><summary>Scoring rules &amp; data</summary><p>Latin-letter romanizations use raw, unreduced sums. Your cipher cycles 1–8 from A, Chaldean uses its conventional groups, and Pythagorean cycles 1–9. Original scripts remain visible. Manuscript data comes from IT2a-n EVA. <a href="atlas-research.html">Previous detailed research view (archived)</a>.</p></details></footer>
 </main>
 </body>
 </html>

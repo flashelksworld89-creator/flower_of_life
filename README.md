@@ -30,3 +30,8 @@ Open `atlas.html` to score a fixed Latin-letter romanization in the user's repea
 ## Researchers’ readings
 
 `readings.html` catalogues a source-limited starter collection of proposed words, phrases, passage interpretations and Roman-script annotations. `readings-data.js` preserves each attribution, folio/locus, the source reading versus the explicit fixed score spelling, and alignment limitations. `readings.js` uses the same three-cipher core and IT2a-n corpus as the language atlas. The catalogue preserves competing readings and nonmatches and keeps interpretations separate from the multilingual historical vocabulary. Export and local notes are supported. The main script remains undeciphered; full publications and unaligned proposals are linked in the source register.
+
+
+### Number Library
+
+`atlas.html` is the simplified, number-first interface for the existing multilingual vocabulary, researcher proposals, and Voynich transcription. Select one of three ciphers, open a number, and follow shared vocabulary or manuscript folios. The previous research interface remains at `atlas-research.html`. Personal vocabulary is stored in the same browser-local storage key as before. Number matches are exploratory, not verified translations.
