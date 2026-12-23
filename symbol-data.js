@@ -1,6 +1,6 @@
 /* Source references accompany each entry. Reference vocabulary is not deciphered EVA. */
 window.FlowerSymbols = (() => {
- const glyphs = [...'abcdefghijklmnopqrstuvxyz'].map(code=>({code,group:'basic',label: ['f','k','p','t'].includes(code)?'Gallows form':'Basic form',note:code==='i'||code==='n'?'EVA represents strokes separately; minim sequences can be interpreted in different ways.':code==='q'?'A basic EVA character often preceding o. Its meaning and sound are unknown.':'Reference shape in the EVA alphabet; phonetic or semantic value unknown.'}));
+ const glyphs = [...'abcdefghijklmnopqrstuvxyz'].map(code=>({code,group:'basic',label: ['f','k','p','t'].includes(code)?'Gallows form':'Basic form',note:code==='i'||code==='n'?'EVA represents strokes separately; minim sequences can be interpreted in different ways.':code==='q'?'5,414 character occurrences in IT2a; 99.4% initial and 97.6% followed by o. Study 04 tests the strong association with preceding y-final words. Sound and meaning remain unknown.':'Reference shape in the EVA alphabet; phonetic or semantic value unknown.'}));
  for(const code of ['ch','sh','ckh','cth','cph','cfh']) glyphs.push({code,group:'connected',label:'Connected form',note:'Conventional EVA spelling of a connected or benched form. Components are shown separately below; inspect the manuscript for the actual joined form.'});
  for(const code of ['ee','ii','iin','aiin','ot','ok','dal','ar','kar','sar','tar','otol','otolor','dalkar']) glyphs.push({code,group:'sequence',label:'Sequence',note:'A recurring literal EVA sequence. The symbol grouping and its meaning are not established.'});
  const words = [
@@ -24,6 +24,15 @@ window.FlowerSymbols = (() => {
   ['qotaiin','Gallows comparison','79 exact IT2a tokens. Compare qokaiin in Gallows Study 03. No translation assigned.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
   ['qokeey','Gallows comparison','308 exact IT2a tokens. Compare qoteey in Gallows Study 03. No translation assigned.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
   ['qoteey','Gallows comparison','42 exact IT2a tokens. Compare qokeey in Gallows Study 03. No translation assigned.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qo','q comparison','Recurring opening sequence; 5,252 qo-initial tokens, 93.3% with an exact counterpart after q removal. Study 04; no sound or meaning established.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qokeoly','q comparison','Sagittarius figure label; f73v.21, both transcriptions agree. Study 04; no sound or meaning established.','https://voynichlab.com/en/folio/f73v.html','Unassigned'],
+  ['qotoear','q comparison','Astronomical label; f67r2.52, both transcriptions agree. Study 04; no sound or meaning established.','https://voynichlab.com/en/folio/f67r2.html','Unassigned'],
+  ['qkol','q comparison','Rare q without o, pharmaceutical fragment label f89r1.2, both transcriptions agree. Study 04; no sound or meaning established.','https://voynichlab.com/en/folio/f89r1.html','Unassigned'],
+  ['qol','q comparison','151 exact tokens; compare ol (537). Study 04; no sound or meaning established.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qokeedy','q comparison','305 exact tokens; compare okeedy (105). Study 04; no sound or meaning established.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qokedy','q comparison','272 exact tokens; compare okedy (118). Study 04; no sound or meaning established.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qokain','q comparison','279 exact tokens; compare okain (144). Study 04; no sound or meaning established.','https://www.voynich.nu/data/IT2a-n.txt','Unassigned'],
+  ['qotedy','q comparison','91 exact tokens; compare otedy (155); label f75v.56. Study 04; no sound or meaning established.','https://voynichlab.com/en/folio/f75v.html','Unassigned'],
   ['saral','Figure label','Six exact tokens in IT2a, including a human figure label at f75v.19 agreed by ZL3b. Compare sar and al as strings without assuming composition.','https://www.voynich.nu/data/ZL3b-n.txt','Unassigned'],
   ['dar','Final-shape control','318 exact tokens in IT2a. Compare to dal without assuming that d, a, r or l are sound values.','https://www.voynich.nu/transcr.html','Unassigned'],
   ['dol','Middle-shape control','117 exact tokens in IT2a; compare to dal without assuming o or a represents a vowel.','https://www.voynich.nu/transcr.html','Unassigned'],
