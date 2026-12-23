@@ -21,3 +21,8 @@ Open `research.html` for the side-by-side facsimile and selected EVA transcripti
 ### Cross-page connections
 
 The reader automatically indexes exact EVA words and contiguous phrases from the selected records. Every occurrence shows links to other indexed pages with the same text; shared words and subphrases are expandable. The cross-page directory lists all terms shared across distinct archive pages. A `match` query parameter highlights exact word-sequence matches. Word boundaries and EVA case are preserved; no spelling variants or inferred translations are grouped.
+
+
+## Symbolic Language Atlas
+
+Open `atlas.html` to score a fixed Latin-letter romanization in the user's repeating 1–8 cipher, standard Chaldean, and Pythagorean. The 50-concept starter vocabulary covers English, Sanskrit, Arabic, Persian, Hebrew, Ancient Greek and Latin. Original forms and source statuses are in `atlas-data.js`; historical candidates requiring further review are explicitly marked draft. `atlas-core.js` independently parses the local IT2a EVA transcription. Exact 3-of-3 results are primary numeric leads; 2-of-3 and 1-of-3 are separate tiers. Negative results are retained. Folio evidence, filters, source references, CSV export and locally saved custom words/notes support further research. EVA is not a phonetic alphabet, and numerical agreement is not a translation.
