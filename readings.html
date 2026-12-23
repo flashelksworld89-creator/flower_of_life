@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Source-located proposed Voynich readings, contested words, phrases and readable marginal annotations.">
+<title>Researchers' Readings — The Flower of Life</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="readings.css">
+<script defer src="atlas-core.js"></script><script defer src="readings-data.js"></script><script defer src="readings.js"></script>
+</head>
+<body>
+<header class="masthead atlas-masthead">
+ <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">✿</span><span>The Flower of Life</span></a>
+ <nav class="topnav" aria-label="Sections"><a href="index.html#plate-1">Plate I</a><a href="index.html#plate-2">Plate II</a><a href="research.html">Manuscript &amp; phrases</a><a href="symbols.html">Symbol library</a><a href="atlas.html">Language atlas</a><a href="readings.html" aria-current="page">Researcher readings</a></nav>
+</header>
+<main class="atlas-main reading-main">
+ <header class="atlas-head"><div><h1>Researchers’ Readings</h1><p class="lede">Explore proposed Voynich words, passages and readable annotations, then test them with our three fixed ciphers.</p></div><div id="corpus-status" class="corpus-status" role="status">Loading local EVA corpus…</div></header>
+ <div class="summary-strip reading-summary" aria-label="Research collection">
+  <div><strong id="total">—</strong><span>Reading records</span></div><div><strong id="words">—</strong><span>Proposed words</span></div><div><strong id="phrases">—</strong><span>Proposed phrases &amp; passages</span></div><div><strong id="annotations">—</strong><span>Later-script annotations</span></div><div><strong id="sources">—</strong><span>Source references</span></div>
+ </div>
+ <p class="evidence-callout"><strong>Different kinds of evidence.</strong> Yale's Beinecke Library describes the core script as undeciphered. A readable later inscription is not a translation of Voynichese; an author's proposed interpretation is not an established meaning. This is a growing, source-limited collection, not an exhaustive inventory of all historical claims. <a href="https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript" target="_blank" rel="noopener">Yale manuscript record</a>.</p>
+ <div class="reading-workspace">
+  <section class="atlas-panel reading-list-panel" aria-labelledby="catalog-title">
+   <div class="panel-head"><h2 id="catalog-title">Reading catalogue</h2><button id="export" type="button" class="quiet-button">Export CSV</button></div>
+   <div class="filter-grid">
+    <label class="field wide">Search meaning, word, folio or author<input type="search" id="search" placeholder="Taurus, doaro, f68r3, Hebrew…"></label>
+    <label class="field">Record type<select id="type"><option value="all">All types</option><option value="word">Proposed words</option><option value="phrase">Proposed phrases</option><option value="passage">Passage interpretations</option><option value="annotation">Roman-script annotations</option><option value="transcription">Transcription only</option></select></label>
+    <label class="field">Researcher / source<select id="author"><option value="all">All sources</option></select></label>
+    <label class="field">Numeric agreement<select id="compare-filter"><option value="all">All results, including misses</option><option value="3">3 of 3</option><option value="2">2 of 3</option><option value="1">1 of 3</option><option value="0">0 of 3</option><option value="none">Not comparable</option></select></label>
+    <label class="field">EVA alignment<select id="alignment"><option value="all">All records</option><option value="located">Exact token/phrase at stated locus</option><option value="partial">Unaligned / alternate edition</option><option value="not-applicable">Annotation / no EVA</option></select></label>
+   </div>
+   <div class="list-heading"><span id="list-count" role="status"></span><button id="reset" class="text-button" type="button">Reset</button></div>
+   <div id="catalog" class="dictionary-list" aria-label="Reading records"></div>
+   <div class="pagination"><button id="prev" class="quiet-button">Previous</button><span id="page"></span><button id="next" class="quiet-button">Next</button></div>
+  </section>
+  <section class="atlas-panel reading-detail" aria-labelledby="detail-title">
+   <div id="record"></div>
+   <section class="reading-comparison" aria-labelledby="comparison-title"><h3 id="comparison-title">Three-cipher comparison</h3><div id="comparison"></div></section>
+   <section class="reading-context" aria-labelledby="context-title">
+    <h3 id="context-title">Manuscript evidence</h3>
+    <div id="folio-links" class="reading-actions"></div>
+    <div class="reading-scan" id="scan-wrap" hidden><a id="scan-link" target="_blank" rel="noopener"><img id="scan" alt="" loading="lazy"></a><p id="scan-status" class="small"></p></div>
+    <p id="alignment-note" class="small"></p><div id="contexts"></div>
+   </section>
+   <section class="reading-conflicts" aria-labelledby="alternatives-title"><h3 id="alternatives-title">Other records on this folio</h3><div id="alternatives"></div></section>
+   <label class="field reading-notes">Your notes for this reading<textarea id="notes" rows="4" placeholder="What do you notice?"></textarea></label><p class="small" id="notes-status">Notes stay in this browser.</p>
+  </section>
+ </div>
+ <section class="atlas-panel" aria-labelledby="source-title">
+  <div class="panel-head"><h2 id="source-title">Source register &amp; coverage</h2></div>
+  <p class="small">Some publications propose whole translations or many more labels. Where the text, exact locus or attribution is unavailable, the publication is listed without fabricating readings. Longer passages here are paraphrases, not copied translations. Source-specific word forms and selected short transcriptions are distinguished from project-supplied score spellings.</p>
+  <div id="source-register" class="source-register"></div>
+ </section>
+ <section class="atlas-panel" aria-labelledby="protocol-title"><h2 id="protocol-title">How to use the readings</h2>
+  <ol class="reading-protocol"><li>Check the original folio and the researcher's reference before accepting any proposed word.</li><li>Compare the fixed, separately displayed EVA and candidate Latin-letter forms using the same atlas ciphers. A numerical collision is not independent proof of meaning.</li><li>Keep disagreement, alternative transcriptions and all zero matches. When exact EVA and a fixed reading are not both given, the comparison remains unscored.</li><li>Use the <a href="atlas.html">Symbolic Language Atlas</a> for our seven-language research, including Sanskrit. Use the <a href="symbols.html">Symbol library</a> for actual EVA occurrence searches; the <a href="research.html">Manuscript &amp; phrases</a> page retains our earlier analysis.</li></ol>
+ </section>
+ <footer class="atlas-footer">Research catalogue • IT2a EVA corpus • Original manuscript: Beinecke MS 408 • Not a medical or botanical treatment guide.</footer>
+</main>
+</body>
+</html>

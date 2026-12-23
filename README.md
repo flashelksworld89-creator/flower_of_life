@@ -26,3 +26,7 @@ The reader automatically indexes exact EVA words and contiguous phrases from the
 ## Symbolic Language Atlas
 
 Open `atlas.html` to score a fixed Latin-letter romanization in the user's repeating 1–8 cipher, standard Chaldean, and Pythagorean. The 50-concept starter vocabulary covers English, Sanskrit, Arabic, Persian, Hebrew, Ancient Greek and Latin. Original forms and source statuses are in `atlas-data.js`; historical candidates requiring further review are explicitly marked draft. `atlas-core.js` independently parses the local IT2a EVA transcription. Exact 3-of-3 results are primary numeric leads; 2-of-3 and 1-of-3 are separate tiers. Negative results are retained. Folio evidence, filters, source references, CSV export and locally saved custom words/notes support further research. EVA is not a phonetic alphabet, and numerical agreement is not a translation.
+
+## Researchers’ readings
+
+`readings.html` catalogues a source-limited starter collection of proposed words, phrases, passage interpretations and Roman-script annotations. `readings-data.js` preserves each attribution, folio/locus, the source reading versus the explicit fixed score spelling, and alignment limitations. `readings.js` uses the same three-cipher core and IT2a-n corpus as the language atlas. The catalogue preserves competing readings and nonmatches and keeps interpretations separate from the multilingual historical vocabulary. Export and local notes are supported. The main script remains undeciphered; full publications and unaligned proposals are linked in the source register.
